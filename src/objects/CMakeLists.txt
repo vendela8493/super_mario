@@ -2,6 +2,7 @@ target_sources(${PROJECT_NAME}
 	PRIVATE
 		full_box.cpp
 		flyable_enemy.cpp
+		jumpable_enemy.cpp
 		enemy.cpp
 		mario.cpp
 		money.cpp
