@@ -17,6 +17,12 @@ Speed FlyableEnemy::get_speed() const noexcept {
 }
 
 void FlyableEnemy::move_vertically() noexcept {
+	if (!is_active()) {
+        if (vspeed < MAX_V_SPEED) {
+            vspeed += V_ACCELERATION;
+        }
+        top_left.y += vspeed;
+    }
 }
 
 void FlyableEnemy::process_horizontal_static_collision(Rect* obj) noexcept {
