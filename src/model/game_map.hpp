@@ -10,6 +10,9 @@ namespace biv {
 			GameMap(const int height, const int width);
 		
 		public:
+			static const int LEFT_MAP_BOARD = 0;
+            static const int RIGHT_MAP_BOARD = 250;	
+			
 			bool is_below_map(const int y) const noexcept;
 			bool is_on_map(const int x, const int y) const noexcept;
 			
