@@ -65,6 +65,8 @@ void Mario::process_move_collision(Movable* platform) noexcept {
     } else if (vspeed < 0) {
         // Марио ударился головой о платформу и после этого должен падать вниз.
         top_left.y -= vspeed;
+        vspeed = V_ACCELERATION;
+        return;
     }
     vspeed = 0;
 }
@@ -77,6 +79,8 @@ void Mario::process_vertical_static_collision(Rect* obj) noexcept {
 	} else if (vspeed < 0) {
 		// Марио ударился головой о полку и после этого должен падать вниз.
 		top_left.y -= vspeed;
+		vspeed = V_ACCELERATION;
+		return;
 	}
 	vspeed = 0;
 }
