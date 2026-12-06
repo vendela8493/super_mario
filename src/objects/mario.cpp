@@ -5,7 +5,13 @@
 using biv::Mario;
 
 Mario::Mario(const Coord& top_left, const int width, const int height) 
-	: Movable(top_left, width, height, 0, 0) {}
+	: MoveCollisionable() {
+    this->top_left = top_left;
+    this->width = width;
+    this->height = height;
+    vspeed = 0;
+    hspeed = 0;
+}
 
 biv::Rect Mario::get_rect() const noexcept {
 	return {top_left, width, height};
@@ -30,10 +36,23 @@ void Mario::process_horizontal_static_collision(Rect* obj) noexcept {
 
 void Mario::process_mario_collision(Collisionable* mario) noexcept {}
 
+void Mario::process_move_collision(Movable* platform) noexcept {
+    if (vspeed > 0) {
+        // Марио упал на платформу.
+        top_left.y -= vspeed;
+        hspeed = platform->get_hspeed();
+    } else if (vspeed < 0) {
+        // Марио ударился головой о платформу и после этого должен падать вниз.
+        top_left.y -= vspeed;
+    }
+    vspeed = 0;
+}
+
 void Mario::process_vertical_static_collision(Rect* obj) noexcept {
 	if (vspeed > 0) {
 		// Марио упал на корабль.
 		top_left.y -= vspeed;
+		hspeed = 0;
 	} else if (vspeed < 0) {
 		// Марио ударился головой о полку и после этого должен падать вниз.
 		top_left.y -= vspeed;
