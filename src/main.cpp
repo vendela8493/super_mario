@@ -96,6 +96,20 @@ int main() {
 				break;
 		}
 		
+		int camera_direction = mario->get_camera_direction();
+        switch (camera_direction) {
+            case 1:
+                if (!game.check_static_collisions(mario)) {
+                    game.move_map_right();
+                }
+                break;
+            case -1:
+                if (!game.check_static_collisions(mario)) {
+                    game.move_map_left();
+                }
+                break;
+        }
+		
 		// 3. Обновление внутреннего состояния игры
 		game.move_objs_horizontally();
 		game.check_horizontally_static_collisions();
