@@ -6,6 +6,7 @@ target_sources(${PROJECT_NAME}
 		enemy.cpp
 		mario.cpp
 		money.cpp
+		helmet.cpp
 		platform.cpp
 )
 

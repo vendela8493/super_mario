@@ -6,6 +6,9 @@
 
 namespace biv {
 	class Mario : public MoveCollisionable {
+		private:
+			bool can_water_walking = false;
+			
 		public:
 			Mario(const Coord& top_left, const int width, const int height);
 
@@ -23,5 +26,8 @@ namespace biv {
 			void process_mario_collision(Collisionable*) noexcept override;
 			void process_move_collision(Movable*) noexcept override;
 			void process_vertical_static_collision(Rect*) noexcept override;
+			
+			void water_walking() noexcept override;
+			void process_water_collision(const int water_y) noexcept;
 	};
 }

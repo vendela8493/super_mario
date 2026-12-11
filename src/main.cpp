@@ -117,6 +117,7 @@ int main() {
 		game.move_objs_vertically();
 		game.check_mario_collision();
 		game.check_vertically_static_collisions();
+		mario->process_water_collision(map_height - 3);
 		
 		if (
 			game_map->is_below_map(mario->get_top())

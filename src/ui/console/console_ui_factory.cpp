@@ -14,6 +14,7 @@ void ConsoleUIFactory::clear_data() {
 	ships.clear();
 	enemies.clear();
 	moneys.clear();
+	helmets.clear();
 }
 
 void ConsoleUIFactory::create_box(
@@ -98,6 +99,17 @@ void ConsoleUIFactory::create_money(
 	game->add_movable(money);
 	game->add_collisionable(money);
 	game_map->add_obj(money);
+}
+
+void ConsoleUIFactory::create_helmet(
+	const Coord& top_left, const int width, const int height
+) {
+	ConsoleHelmet* helmet = new ConsoleHelmet(top_left, width, height);
+	helmets.push_back(helmet);
+	game->add_map_movable(helmet);
+	game->add_movable(helmet);
+	game->add_collisionable(helmet);
+	game_map->add_obj(helmet);
 }
 
 void ConsoleUIFactory::create_platform(

@@ -84,3 +84,16 @@ void Mario::process_vertical_static_collision(Rect* obj) noexcept {
 	}
 	vspeed = 0;
 }
+
+void Mario::process_water_collision(const int water_y) noexcept {
+	if (can_water_walking &&
+	top_left.y + height >= water_y) {
+		top_left.y = water_y - height;
+		vspeed = 0;
+		hspeed = 0;
+	}
+}
+
+void Mario::water_walking() noexcept {
+	can_water_walking = true;
+}
