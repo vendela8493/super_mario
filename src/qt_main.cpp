@@ -1,4 +1,4 @@
-#include "qt_game_controller.hpp"
+#include "qt_game_map.hpp"
 
 #include <QApplication>
 #include <QLabel>
@@ -6,11 +6,8 @@
 
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
-    QLabel screen("Super Mario");
-    screen.setFixedSize(80 * 12, 28 * 12);
-    screen.show();
-	biv::QtGameController controller;
-	QObject::connect(&controller, &biv::QtGameController::frame_ready,
-					 &screen, [] { qDebug() << "frame"; });
+    biv::QtGameMap game_map(28, 80);
+    game_map.draw_frame();
+    game_map.open_window();
     return app.exec();
 }

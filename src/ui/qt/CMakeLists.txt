@@ -1,6 +1,8 @@
 target_sources(${PROJECT_NAME} PRIVATE
     qt_game_controller.cpp
     qt_game_controller.hpp
+	qt_game_map.cpp
+    qt_game_map.hpp
 )
 target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}"
