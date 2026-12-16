@@ -1,4 +1,6 @@
 #include "qt_game_map.hpp"
+#include "collisionable.hpp"
+#include "rect.hpp"
 
 #include <QPainter>
 
@@ -21,11 +23,35 @@ void QtGameMap::clear() noexcept {
                      buffer.width(), 3 * CELL_PX, QColor("#167ca3"));
 }
 
-void QtGameMap::refresh() noexcept {
-    clear();
+void QtGameMap::add_obj(std::shared_ptr<Rect> rect, const QColor& color,
+                        const biv::Collisionable* active_object,
+                        const QColor& inactive_color) {
+    objects.push_back({rect, color, active_object, inactive_color});
 }
 
-void QtGameMap::remove_objs() {}
+void QtGameMap::refresh() noexcept {
+    clear();
+	QPainter painter(&buffer);
+
+    for (const DrawObject& object : objects) {
+        QColor color = object.color;
+        if (object.active_object && !object.active_object->is_active()) {
+            color = object.inactive_color;
+        }
+        if (!color.isValid()) {
+            continue;
+        }
+
+        const Rect& rect = *object.rect;
+        painter.fillRect(rect.get_left() * CELL_PX, rect.get_top() * CELL_PX,
+                         (rect.get_right() - rect.get_left()) * CELL_PX,
+                         (rect.get_bottom() - rect.get_top()) * CELL_PX, color);
+    }
+}
+
+void QtGameMap::remove_objs() {
+	objects.clear();
+}
 
 void QtGameMap::show() const noexcept {
     screen.setPixmap(buffer);
