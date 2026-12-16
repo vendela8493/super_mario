@@ -18,7 +18,6 @@ namespace biv {
         QSet<int> pressed_keys;
 
         void apply_input();
-        void update_camera();
 
     public:
         QtGameController(Game& game, QtGameMap& game_map, Mario* mario);
@@ -29,8 +28,22 @@ namespace biv {
 		void set_key(int key, bool pressed);
         void clear_keys();
         void finish_game();
+		void move_map_right();
+        void move_map_left();
+        void jump_mario();
+        void update_camera();
+        void step_horizontally();
+        void step_vertically();
+        void check_water(int y);
 
     signals:
         void frame_ready();
+		void map_right_requested();
+        void map_left_requested();
+        void jump_requested();
+        void camera_step_requested();
+        void horizontal_step_requested();
+        void vertical_step_requested();
+        void water_check_requested(int y);
     };
 }
