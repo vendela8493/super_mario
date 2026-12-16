@@ -6,6 +6,22 @@ using biv::Game;
 
 Game::Game() {}
 
+void Game::on_horizontal_contact(Collisionable* obj, Rect* obstacle) noexcept {
+    obj->process_horizontal_static_collision(obstacle);
+}
+
+void Game::on_mario_contact(Collisionable* obj, Collisionable* hero) noexcept {
+    obj->process_mario_collision(hero);
+}
+
+void Game::on_vertical_contact(Collisionable* obj, Rect* support) noexcept {
+    obj->process_vertical_static_collision(support);
+}
+
+void Game::on_platform_contact(MoveCollisionable* rider, Movable* platform) noexcept {
+    rider->process_move_collision(platform);
+}
+
 void Game::add_collisionable(Collisionable* obj) {
 	collisionable_objs.push_back(obj);
 }
@@ -38,7 +54,7 @@ void Game::check_horizontally_static_collisions() noexcept {
 	for (Collisionable* obj: collisionable_objs) {
 		for (Rect* static_obj: static_objs) {
 			if (obj->has_collision(static_obj)) {
-				obj->process_horizontal_static_collision(static_obj);
+				on_horizontal_contact(obj, static_obj);
 				break;
 			}
 		}
@@ -49,7 +65,7 @@ void Game::check_mario_collision() {
 	for (int i = 0; i < collisionable_objs.size(); i++) {
 		Collisionable* obj = collisionable_objs[i];
 		if (obj->has_collision(mario)) {
-			obj->process_mario_collision(mario);
+			on_mario_contact(obj, mario);
 			if (!mario->is_active()) {
 				break;
 			} else if (!obj->is_active()) {
@@ -78,7 +94,7 @@ void Game::check_vertically_static_collisions() noexcept {
 	for (Collisionable* obj: collisionable_objs) {
 		for (Rect* static_obj: static_objs) {
 			if (obj->has_collision(static_obj)) {
-				obj->process_vertical_static_collision(static_obj);
+				on_vertical_contact(obj, static_obj);
 				break;
 			}
 		}
@@ -87,7 +103,7 @@ void Game::check_vertically_static_collisions() noexcept {
 	for (MoveCollisionable* obj: move_collisionable_objs) {
         for (Movable* movable_platform_obj: movable_platform_objs) {
             if (obj->has_collision(movable_platform_obj)) {
-                obj->process_move_collision(movable_platform_obj);
+                on_platform_contact(obj, movable_platform_obj);
                 break;
             }
         }

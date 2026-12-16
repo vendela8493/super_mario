@@ -15,6 +15,12 @@
 
 namespace biv {
 	class Game {
+		protected:
+            virtual void on_horizontal_contact(Collisionable* obj, Rect* obstacle) noexcept;
+            virtual void on_mario_contact(Collisionable* obj, Collisionable* hero) noexcept;
+            virtual void on_vertical_contact(Collisionable* obj, Rect* support) noexcept;
+            virtual void on_platform_contact(MoveCollisionable* rider, Movable* platform) noexcept;
+			
 		private:
 			std::vector<MapMovable*> map_movable_objs;
 			std::vector<Rect*> static_objs;

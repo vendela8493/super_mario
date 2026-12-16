@@ -1,6 +1,7 @@
 #include "first_level.hpp"
 #include "qt_ui_factory.hpp"
 #include "qt_game_controller.hpp"
+#include "qt_game.hpp"
 
 #include <QApplication>
 #include <QLabel>
@@ -8,7 +9,7 @@
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
 	
-    biv::Game game;
+    biv::QtGame game;
     biv::QtUIFactory factory(&game);
     auto* game_map = factory.get_game_map(28, 80);
     biv::FirstLevel level(&factory);
