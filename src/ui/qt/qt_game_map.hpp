@@ -1,13 +1,13 @@
 #pragma once
 
+#include "game_screen.hpp"
+#include "game_map.hpp"
+
 #include <memory>
 #include <vector>
 
 #include <QColor>
-#include <QLabel>
 #include <QPixmap>
-
-#include "game_map.hpp"
 
 namespace biv {
 	class Collisionable;
@@ -23,7 +23,7 @@ namespace biv {
 		
 		std::vector<DrawObject> objects;
 		
-        mutable QLabel screen;
+        mutable GameScreen screen;
         QPixmap buffer;
 
     public:
@@ -39,6 +39,7 @@ namespace biv {
         void refresh() noexcept override;
         void remove_objs() override;
         void show() const noexcept override;
+        GameScreen* get_screen() noexcept;
         void open_window();
         void draw_frame();
     };

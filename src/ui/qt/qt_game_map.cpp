@@ -57,8 +57,13 @@ void QtGameMap::show() const noexcept {
     screen.setPixmap(buffer);
 }
 
+biv::GameScreen* QtGameMap::get_screen() noexcept {
+    return &screen;
+}
+
 void QtGameMap::open_window() {
     screen.show();
+	screen.setFocus();
 }
 
 void QtGameMap::draw_frame() {
