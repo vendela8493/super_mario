@@ -1,11 +1,14 @@
 #pragma once
 
+#include "game.hpp"
+#include "qt_ui_factory.hpp"
+#include "game_level.hpp"
+
+#include <memory>
+
 #include <QObject>
 #include <QSet>
 #include <QTimer>
-
-#include "game.hpp"
-#include "qt_game_map.hpp"
 
 namespace biv {
     class QtGameController : public QObject {
@@ -13,6 +16,8 @@ namespace biv {
 		
 		Game& game;
         QtGameMap& game_map;
+		QtUIFactory& factory;
+        std::unique_ptr<GameLevel> game_level;
         Mario* mario;
         QTimer timer;
         QSet<int> pressed_keys;
@@ -20,7 +25,7 @@ namespace biv {
         void apply_input();
 
     public:
-        QtGameController(Game& game, QtGameMap& game_map, Mario* mario);
+        QtGameController(Game& game, QtGameMap& game_map, QtUIFactory& factory);
         void start();
 
     public slots:
@@ -28,6 +33,9 @@ namespace biv {
 		void set_key(int key, bool pressed);
         void clear_keys();
         void finish_game();
+		void restart_level();
+        void advance_level();
+        void resume_level();
 		void move_map_right();
         void move_map_left();
         void jump_mario();
@@ -38,6 +46,9 @@ namespace biv {
 
     signals:
         void frame_ready();
+		void mario_died();
+        void level_completed();
+        void exit_requested();
 		void map_right_requested();
         void map_left_requested();
         void jump_requested();
